@@ -10,7 +10,7 @@ const CONTENT_DIR: Record<Lang, string> = {
   en: path.join(process.cwd(), 'content-en'),
 }
 
-export const BOARDS = ['seeds', 'notes', 'essays', 'dialogues', 'curated'] as const
+export const BOARDS = ['seeds', 'notes', 'essays', 'nonsense', 'dialogues', 'curated'] as const
 export type Board = (typeof BOARDS)[number]
 
 export type Post = {

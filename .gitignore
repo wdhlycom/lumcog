@@ -32,6 +32,10 @@ yarn-error.log*
 # 本地临时文件
 .tmp-*
 
+# 公众号发布凭据（含 AppSecret，绝不进仓库）
+/.baoyu-skills/
+/post-to-wechat/
+
 # WorkBuddy 项目记忆与台账（本地工作数据，不进公开仓库）
 /.workbuddy/
 
@@ -44,3 +48,5 @@ yarn-error.log*
 /核验清单-*.md
 /草稿/
 /希望拾遗/
+/公众号排版规范.md
+/公众号发布流程.md

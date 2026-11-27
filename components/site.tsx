@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, BookOpen, Feather, Gem, MessageCircle, Sparkles, UserRound } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Feather, Gem, MessageCircle, Sparkles } from 'lucide-react'
 import { LanguageToggle, ThemeToggle } from './site-controls'
 import type { Board, Lang, Post } from '@/lib/content'
 
@@ -96,9 +96,9 @@ export const chambers: Chamber[] = [
   { key: 'seeds', href: '/seeds', zh: '随想', en: 'Seeds', desc: '一闪而过的念头，也值得被留下。', descEn: 'A fleeting thought, worth keeping.', icon: Feather, tone: 'pink' },
   { key: 'notes', href: '/notes', zh: '读思', en: 'Notes', desc: '与书相遇，在页边写下回声。', descEn: 'Meeting books, writing echoes in the margin.', icon: BookOpen, tone: 'cyan' },
   { key: 'essays', href: '/essays', zh: '长文', en: 'Essays', desc: '把一个问题想得更远一些。', descEn: 'Thinking one question a little further.', icon: Sparkles, tone: 'gold' },
+  { key: 'nonsense', href: '/nonsense', zh: '胡说', en: 'Nonsense', desc: '我的原创观点，杂七杂八，不装严肃。', descEn: 'My own opinions, all over the map, no pretense of seriousness.', icon: MessageCircle, tone: 'cyan' },
   { key: 'dialogues', href: '/dialogues', zh: '问答', en: 'Dialogues', desc: '从对话中提炼真正的问题。', descEn: 'Distilling real questions from dialogue.', icon: MessageCircle, tone: 'cyan' },
   { key: 'curated', href: '/curated', zh: '拾遗', en: 'Curated', desc: '发现、概括，并加入自己的注脚。', descEn: 'Found, summarized, annotated with your own footnote.', icon: Gem, tone: 'pink' },
-  { href: '/about', zh: '关于', en: 'About', desc: '一个人的坐标、作品与来处。', descEn: "One person's coordinates, work, and origins.", icon: UserRound, tone: 'gold' },
 ]
 
 export const TONE_COLOR: Record<Chamber['tone'], string> = {
