@@ -81,8 +81,8 @@ But it is not the same ledger as a person's life.
 One side calculates how to get through a few decades without being ground down. The other calculates how to keep the arrangement running for another thirty years. Both are real questions. They are not the same question.
 
 <figure>
-  <img src="/images/birth-becomes-a-choice-window.jpg" alt="A lit window seen from outside at night, showing a small table, one chair pushed in, one cup">
-  <figcaption>A life is audited at a different scale: a few decades, one table, one chair. The institution cannot see that unit.</figcaption>
+  <img src="/images/birth-becomes-a-choice-window.jpg" alt="A long dining table under warm lamps, ringed with empty chairs">
+  <figcaption>This table was set for a crowd. One life only ever fills one of those chairs. The institution cannot see that unit.</figcaption>
 </figure>
 
 

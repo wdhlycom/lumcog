@@ -99,7 +99,7 @@ Charles Taylor 谈现代性的隐忧时点了一个悖论：现代人真正的�
 
 <figure>
   <img src="/images/six-alienations-ledger.jpg" alt="六个空框各装一个记号，全部接到同一只仪表盘上">
-  <figcaption>六个格子长得完全不一样，装进去的东西是同一种：一个能被读出来的数。</figcaption>
+  <figcaption>格子长得完全不一样，装进去的东西是同一种：一个能被读出来的数。</figcaption>
 </figure>
 
 Marx 那一代人的异化是被迫的：产品不归你，过程不归你，节奏由外面定。今天这一层走得更深——没有人逼你，你自己在交作业。那篇文章说得准：当代异化最大的变化，是从「被迫异化」走向「主动自我异化」。

@@ -103,7 +103,7 @@ Work must leave a trace — align, sync, review, report; before you close the la
 
 <figure>
   <img src="/images/six-alienations-ledger.jpg" alt="Six empty frames, each holding one mark, all wired to the same dial">
-  <figcaption>The six boxes look nothing alike. What goes into them is the same: a number someone can read off.</figcaption>
+  <figcaption>The boxes look nothing alike. What goes into them is the same: a number someone can read off.</figcaption>
 </figure>
 
 For Marx's generation, alienation was imposed: the product wasn't yours, the process wasn't yours, the pace was set from outside. Today's layer goes deeper — nobody is forcing you. You are handing in your own homework. The original essay puts it well: the biggest change is the shift from imposed alienation to *self-alienation, freely chosen*.

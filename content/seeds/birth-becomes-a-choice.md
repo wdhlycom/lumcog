@@ -79,8 +79,8 @@ status: published
 个人算的是：我这辈子几十年，怎么过得不那么累。系统算的是：往后三十年，这个盘子怎么转下去。两个问题都成立，可它们是两个问题。
 
 <figure>
-  <img src="/images/birth-becomes-a-choice-window.jpg" alt="深夜窗内一桌一椅">
-  <figcaption>一个人过日子，账是这样算的：几十年，一张桌，一把椅子。这个尺度系统看不见。</figcaption>
+  <img src="/images/birth-becomes-a-choice-window.jpg" alt="暖灯下的长条餐桌，一圈空着的椅子">
+  <figcaption>这张桌子是按很多人准备的。可一个人过日子，只坐其中一把椅子。这个尺度，系统看不见。</figcaption>
 </figure>
 把它们说成同一个问题，是一种技术——把系统的困难翻译成个人的道德义务，翻译完了，「你不生」就从「一个合理的选择」变成了「你不负责任」。
 

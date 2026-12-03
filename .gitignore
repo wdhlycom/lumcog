@@ -50,3 +50,7 @@ yarn-error.log*
 /希望拾遗/
 /公众号排版规范.md
 /公众号发布流程.md
+
+# 图片工作文件
+.image-src/
+.image-sources.jsonl
