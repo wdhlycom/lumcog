@@ -1,5 +1,5 @@
 ---
-title: "景观社会的延伸"
+title: "连思考都开始表演了"
 subtitle: "从「视觉表演」到「思维叙事」的异化与疲劳"
 title_en: "The Society of the Spectacle, Extended"
 subtitle_en: "From Visual Performance to the Alienation and Fatigue of Thought"

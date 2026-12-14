@@ -1,7 +1,7 @@
 ---
-title: "我们容得下一条狗"
+title: "容得宠物容不下孩子"
 subtitle: "控制权的代偿，和一场静悄悄的自我收缩"
-title_en: "We Can Make Room for a Dog"
+title_en: "The Case for Owning a Dog"
 subtitle_en: "The Compensation of Control, and a Civilisation Shrinking Quietly"
 board: essays
 date: 2026-10-26

@@ -1,7 +1,7 @@
 ---
-title: "Not for Sale"
+title: "Don't Let Yourself Be Priced"
 subtitle: "You will not beat the cycle. You can stay off its price list."
-title_en: "不被定价"
+title_en: "不要被定价"
 subtitle_en: "你赢不了周期，但可以不进那个标价的池子"
 board: essays
 date: 2026-10-29

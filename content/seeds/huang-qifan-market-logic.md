@@ -1,7 +1,7 @@
 ---
-title: "举着红旗打红旗：回眸奇帆的经济思想与理性坚守"
+title: "举着红旗打红旗：奇帆的理性坚守"
 subtitle: "一个技术官僚的市场常识，为什么总要换个说法讲"
-title_en: "Carrying the Red Flag Against the Red Flag: Huang Qifan's Market Logic"
+title_en: "Huang Qifan: Waving the Red Flag Against the Red Flag"
 subtitle_en: "Why a technocrat's common sense needs a second language"
 board: seeds
 date: 2026-10-21

@@ -1,7 +1,7 @@
 ---
-title: "We Can Make Room for a Dog"
+title: "The Case for Owning a Dog"
 subtitle: "The compensation of control, and a civilisation shrinking quietly"
-title_en: "我们容得下一条狗"
+title_en: "养狗的好处"
 subtitle_en: "控制权的代偿，和一场静悄悄的自我收缩"
 board: essays
 date: 2026-10-26

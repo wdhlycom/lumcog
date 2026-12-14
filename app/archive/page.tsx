@@ -26,7 +26,7 @@ export default function ArchivePage() {
         <section className="mb-14 border-b border-border pb-10">
           <p className="font-display text-xs uppercase tracking-[.35em] text-primary">Archive</p>
           <h1 className="mt-4 font-cjk text-5xl font-semibold">全部文章</h1>
-          <p className="mt-5 max-w-xl leading-7 text-muted-foreground">所有栏目、所有文章，按时间倒序。</p>
+          <p className="mt-5 max-w-xl leading-7 text-muted-foreground">所有栏目、所有文章，按栏目分组，组内按时间倒序。</p>
           <p className="mt-4 font-display text-xs tracking-widest text-muted-foreground">共 {all.length} 篇</p>
         </section>
 

@@ -1,7 +1,7 @@
 ---
-title: "谁有资格出现在街上"
+title: "上街也要有资格"
 subtitle: "一部废除用了 107 年的法律，和它今天换的那张脸"
-title_en: "Who Gets to Be Seen"
+title_en: "Can the Unsightly Go Out in Public?"
 subtitle_en: "A law that took 107 years to repeal, and the face it wears now"
 board: essays
 date: 2026-10-25

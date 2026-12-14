@@ -71,7 +71,7 @@ function readBoard(board: Board, lang: Lang): Post[] {
         titleEn: String(data.title_en ?? ''),
         subtitleEn: String(data.subtitle_en ?? ''),
         date,
-        dateLabel: date ? `${month}.${day}.${year}` : '',
+        dateLabel: date ? `${year}.${month}.${day}` : '',
         summary: String(data.summary ?? ''),
         lead: String(data.lead ?? ''),
         series: String(data.series ?? ''),
@@ -126,4 +126,21 @@ export function getAdjacentPosts(post: Post): { prev: Post | null; next: Post | 
     prev: index > 0 ? pool[index - 1] : null,
     next: index < pool.length - 1 ? pool[index + 1] : null,
   }
+}
+
+/** 文末相关文章：同系列优先，其次同标签，再同栏目，取 3 篇。 */
+export function getRelatedPosts(post: Post, limit = 3): Post[] {
+  const pool = getPosts(undefined, post.lang).filter(
+    (item) => !(item.board === post.board && item.slug === post.slug),
+  )
+  const score = (item: Post) =>
+    (post.series && item.series === post.series ? 4 : 0) +
+    item.tags.filter((tag) => post.tags.includes(tag)).length * 2 +
+    (item.board === post.board ? 1 : 0)
+  return pool
+    .map((item) => ({ item, score: score(item) }))
+    .filter(({ score: value }) => value > 0)
+    .sort((a, b) => b.score - a.score || (a.item.date < b.item.date ? 1 : -1))
+    .slice(0, limit)
+    .map(({ item }) => item)
 }

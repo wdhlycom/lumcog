@@ -1,7 +1,7 @@
 ---
-title: "A Four-Year-Old Needed a Verdict"
+title: "How a 4-Year-Old Has to Prove His Innocence"
 subtitle: "The guest list of public space is getting shorter"
-title_en: "一个四岁的孩子，需要一份清白"
+title_en: "4岁孩子如何自证清白"
 subtitle_en: "从长沙那不到一秒的碰撞，看一张正在收紧的准入名单"
 board: essays
 date: 2026-10-24

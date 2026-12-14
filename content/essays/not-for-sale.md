@@ -1,7 +1,7 @@
 ---
-title: "不被定价"
+title: "能离开是最大筹码"
 subtitle: "你赢不了周期，但可以不进那个标价的池子"
-title_en: "Not for Sale"
+title_en: "Don't Let Yourself Be Priced"
 subtitle_en: "You will not beat the cycle. You can stay out of its price list."
 board: essays
 date: 2026-10-29

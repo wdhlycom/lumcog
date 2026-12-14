@@ -1,7 +1,7 @@
 ---
-title: "巴菲特聪明吗？"
+title: "巴菲特被耍了吗"
 subtitle: "三个人耍了他，然后呢"
-title_en: "Is Buffett Smart?"
+title_en: "Chinese Cleverness vs. Buffett's Wisdom"
 subtitle_en: "Three men played him. Then what?"
 board: nonsense
 date: 2026-12-03

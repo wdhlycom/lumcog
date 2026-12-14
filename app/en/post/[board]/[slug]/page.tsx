@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CornerDownRight, MessageCircle } from 'lucide-react'
 import { BoardLabel, Footer, Header, UI } from '@/components/site'
 import { ShareButtons } from '@/components/share-buttons'
-import { getAdjacentPosts, getPost } from '@/lib/content'
+import { getAdjacentPosts, getPost, getRelatedPosts } from '@/lib/content'
 
 type Props = { params: Promise<{ board: string; slug: string }> }
 
@@ -31,6 +31,7 @@ export default async function PostPageEn({ params }: Props) {
   if (!post) notFound()
 
   const { prev, next } = getAdjacentPosts(post)
+  const related = getRelatedPosts(post)
   const ui = UI.en
 
   return (
@@ -116,6 +117,20 @@ export default async function PostPageEn({ params }: Props) {
         ) : null}
 
         <ShareButtons />
+
+        {related.length > 0 ? (
+          <nav className="mt-14" aria-label="Related posts">
+            <p className="post-nav-title">Keep reading</p>
+            <div className="flex flex-col">
+              {related.map((item) => (
+                <Link key={`${item.board}/${item.slug}`} href={`/en/post/${item.board}/${item.slug}`} className="group border-b border-border/70 py-4">
+                  <span className="font-cjk text-lg leading-8 transition-colors group-hover:text-primary">{item.title}</span>
+                  {item.summary ? <span className="mt-1 block text-sm leading-6 text-muted-foreground">{item.summary}</span> : null}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        ) : null}
 
         <section id="waline" className="glass mt-16 rounded-xl p-6">
           <div className="flex items-center gap-3">

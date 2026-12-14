@@ -1,5 +1,5 @@
 ---
-title: "草原的底色"
+title: "蒙古后裔的草原底色"
 subtitle: "为什么俄国人不能用中国人的思维去理解"
 title_en: "The Steppe Underneath"
 subtitle_en: "Why Russia cannot be read with Chinese eyes"

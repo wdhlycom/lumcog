@@ -1,5 +1,5 @@
 ---
-title: "一个没有主义的政权"
+title: "没有主义的双头鹰"
 subtitle: "普京政权转动的底层逻辑"
 title_en: "A State Without a Soul"
 subtitle_en: "The engine under the Putin regime"

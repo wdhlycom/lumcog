@@ -25,7 +25,7 @@ export const UI = {
     chambersRange: '01 — 06',
     recentTitle: '最近更新',
     viewAll: '查看全部 →',
-    empty: '这一间还空着。内容放进来之后会自动出现在这里。',
+    empty: '这一间还空着，慢慢来。',
     draft: '草稿 · 仅在本地可见',
     minutes: (n: number) => `约 ${n} 分钟`,
     leadTag: '导读',
@@ -35,7 +35,7 @@ export const UI = {
     nextLabel: '下一篇',
     navLabel: '同一主题的上下篇',
     joinTitle: '加入讨论',
-    joinDesc: '评论区位置已经留好，Waline 部署完成后接进来即可。届时你可以在这里续楼补充，访客也能回复。',
+    joinDesc: '评论区即将开放。想聊聊，扫页脚二维码加行者微信，或去公众号「觉思行者」留言。',
     share: '分享',
     copyLink: '复制链接',
     copied: '已复制',
@@ -43,7 +43,7 @@ export const UI = {
     heroZh: '觉思集',
     heroSub: 'Light of Cognition',
     heroLine: '心智启明，集录所思',
-    heroDesc: '一个持续生长的数字花园，收藏短思、书页、长文与对话。',
+    heroDesc: '多年想过的问题，慢慢集结在这里。公众号「觉思行者」发精要，这里放全文。',
     footerMid: 'Light of Cognition · 心智启明',
     boardCount: (n: number) => `共 ${n} 篇`,
     postsLabel: '篇',
@@ -66,7 +66,7 @@ export const UI = {
     nextLabel: 'Next',
     navLabel: 'More from the same series',
     joinTitle: 'Join the conversation',
-    joinDesc: 'The comment section is wired up and waiting. Once Waline is deployed, you can continue the thread here and visitors can reply too.',
+    joinDesc: 'Essence versions are posted on the WeChat account 觉思行者 (ID: www-lumcog-com); the full text lives here.',
     share: 'Share',
     copyLink: 'Copy link',
     copied: 'Copied',
@@ -119,7 +119,7 @@ export function Header({ lang = 'zh' }: { lang?: Lang }) {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
       <Link href={base || '/'} className="group flex items-center gap-3" aria-label="Lumcog home">
-        <span className="grid size-9 place-items-center rounded-full border border-primary/70 text-primary shadow-[0_0_22px_rgba(255,209,102,.35)]">✦</span>
+        <img src="/images/logo.png" alt="觉思集" className="size-9 object-contain drop-shadow-[0_0_12px_rgba(255,209,102,.28)]" />
         <span>
           <span className="font-cjk text-lg font-semibold tracking-[.18em]">{lang === 'en' ? 'LUMCOG' : '觉思集'}</span>
           {lang === 'zh' ? (
@@ -264,8 +264,35 @@ export function Footer({ lang = 'zh' }: { lang?: Lang }) {
     <footer className="border-t border-border/70 px-6 py-8">
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
         <span className="font-display tracking-widest">{lang === 'en' ? 'LUMCOG' : '觉思集 LUMCOG'}</span>
-        <span>{ui.footerMid}</span>
+        {lang === 'en' ? (
+          <span>{ui.footerMid}</span>
+        ) : (
+          <span className="flex items-center gap-3">
+            <img src="/images/wechat-qr.jpg" alt="行者微信二维码" className="size-14 rounded-md border border-border bg-white object-cover" />
+            <span>行者微信 · 公众号「觉思行者」ID www-lumcog-com</span>
+          </span>
+        )}
       </div>
     </footer>
+  )
+}
+
+export function WechatCard({ lang = 'zh' }: { lang?: Lang }) {
+  if (lang === 'en') return null
+  return (
+    <section className="mx-auto max-w-6xl px-6 pb-20" aria-label="公众号">
+      <div className="glass-royal rounded-xl p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <h2 className="font-cjk text-xl font-semibold">在微信里读精要版</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            公众号「觉思行者」（ID：www-lumcog-com）发每一篇的精要，这里放全文。
+          </p>
+        </div>
+        <span className="mt-4 flex shrink-0 items-center gap-3 sm:mt-0">
+          <img src="/images/wechat-qr.jpg" alt="行者微信二维码" className="size-20 rounded-md border border-border bg-white object-cover" />
+          <span className="text-sm text-muted-foreground">行者微信<br />扫码添加</span>
+        </span>
+      </div>
+    </section>
   )
 }

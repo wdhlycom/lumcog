@@ -1,5 +1,5 @@
 ---
-title: "人口危机是谁的危机"
+title: "人口危机是谁的账"
 subtitle: "系统的那本账，和你这本账，从来不是同一本"
 title_en: "Whose Crisis Is the Population Crisis?"
 subtitle_en: "The system's ledger and yours were never the same book"

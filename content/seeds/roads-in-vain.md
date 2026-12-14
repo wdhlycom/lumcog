@@ -1,7 +1,7 @@
 ---
-title: "有些路留下了能力或认知，但更多的路是白走的"
+title: "更多的路白走了"
 subtitle: "「天下没有白走的路」这句漂亮话，经得起推敲吗"
-title_en: "Some Roads Leave You with Ability or Insight — Most Are Simply Walked"
+title_en: "Most Roads Are Walked in Vain"
 subtitle_en: "Does 'no road is walked in vain' really hold up?"
 board: seeds
 date: 2026-10-16

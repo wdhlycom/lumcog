@@ -1,13 +1,37 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Moon, Sun } from 'lucide-react'
 
+/**
+ * 语言切换规则：目标语言没有对应页面（未翻译）时，不显示切换按钮。
+ */
 export function LanguageToggle() {
   const pathname = usePathname()
   const router = useRouter()
   const isEn = pathname.startsWith('/en')
   const switchTo = isEn ? pathname.replace(/^\/en/, '') || '/' : `/en${pathname}`
+  const [available, setAvailable] = useState(isEn)
+
+  useEffect(() => {
+    if (isEn) {
+      setAvailable(true)
+      return
+    }
+    let cancelled = false
+    fetch(switchTo, { method: 'HEAD' })
+      .then((res) => {
+        if (!cancelled) setAvailable(res.ok)
+      })
+      .catch(() => {
+        if (!cancelled) setAvailable(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isEn, switchTo])
+
+  if (!available) return null
   return (
     <button
       type="button"

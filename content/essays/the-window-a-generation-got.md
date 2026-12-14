@@ -1,7 +1,7 @@
 ---
-title: "时代给过一代人一扇窗"
+title: "时代窗口只对部分人"
 subtitle: "窗口是真的，但它不是发给每个人的"
-title_en: "A Generation Got a Window"
+title_en: "Grab the Window of Your Era"
 subtitle_en: "The window was real. It was not handed to everyone."
 board: essays
 date: 2026-10-27

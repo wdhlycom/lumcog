@@ -1,5 +1,5 @@
 ---
-title: "意识与鹿角"
+title: "意识是人的负担"
 subtitle: "它长成了近四米宽的角，可未必是压垮我们的东西"
 title_en: "Consciousness and the Antlers"
 subtitle_en: "It grew into antlers four meters wide — but not necessarily the thing that brings us down"

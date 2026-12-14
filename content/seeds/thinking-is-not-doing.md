@@ -1,5 +1,5 @@
 ---
-title: "想得多，动得少？"
+title: "想得周全动得少"
 subtitle: "为什么讨论到最后，总是落不了地"
 title_en: "Think More, Move Less"
 subtitle_en: "Why Discussions Never Turn into Action"

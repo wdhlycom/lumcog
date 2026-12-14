@@ -1,7 +1,7 @@
 ---
-title: "Who Gets to Be Seen"
+title: "Can the Unsightly Go Out in Public?"
 subtitle: "A law that took 107 years to repeal, and the face it wears now"
-title_en: "谁有资格出现在街上"
+title_en: "不雅可以上街吗"
 subtitle_en: "一部废除用了 107 年的法律，和它今天换的那张脸"
 board: essays
 date: 2026-10-25

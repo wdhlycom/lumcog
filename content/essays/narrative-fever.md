@@ -1,5 +1,5 @@
 ---
-title: 从「意义的救赎」到「滑向主观主义」
+title: 一切皆叙事，那事实呢
 subtitle: 西方演变视域下的当代中国「叙事」狂热
 title_en: From the Redemption of Meaning to Subjectivism
 subtitle_en: The "Narrative Fever" in Contemporary China, Seen Through Western Intellectual History

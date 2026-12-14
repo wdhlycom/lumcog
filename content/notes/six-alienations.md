@@ -1,7 +1,7 @@
 ---
-title: "六种异化，一个共同点：什么都要留下痕迹，除了你自己"
+title: "我们存在的证明"
 subtitle: "读梦旅人《“大城市症”：现代生活的六种异化》"
-title_en: "Six Kinds of Alienation, One Rule: Everything Must Leave a Trace — Except You"
+title_en: "Leave a Trace of Yourself"
 subtitle_en: "On 'Big-City Syndrome: Six Kinds of Alienation in Modern Life'"
 board: notes
 date: 2026-10-23

@@ -1,5 +1,5 @@
 ---
-title: "编织意义的技艺"
+title: "要意义得靠故事"
 subtitle: "叙事哲学的兴起、演化与救赎本质"
 title_en: "The Craft of Weaving Meaning"
 subtitle_en: "How Narrative Philosophy Arose, Evolved, and Became a Form of Redemption"

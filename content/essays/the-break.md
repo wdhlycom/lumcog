@@ -1,5 +1,5 @@
 ---
-title: "断裂：当少数人不再需要多数人"
+title: "当少数人不再需要多数人"
 subtitle: "代际之间是摩擦，这一次是断线"
 title_en: "The Break: When a Few Stop Needing the Many"
 subtitle_en: "Generations rub against each other. This is a cut line."

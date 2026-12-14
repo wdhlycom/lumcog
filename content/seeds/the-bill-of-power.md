@@ -1,7 +1,7 @@
 ---
-title: "动员的效率是真的，账单也是真的"
+title: "效率是真代价也是真"
 subtitle: "秦用一百多年建起一套能算清一切的机器，然后被自己的账单压垮；苏联用二十年又做了一次"
-title_en: "The Efficiency Was Real. So Was the Bill."
+title_en: "Centralized Power: The Good and the Bad"
 subtitle_en: "Qin built a machine that could count everything, then was crushed by its own invoice. The Soviet Union ran the experiment again"
 board: seeds
 date: 2026-10-27

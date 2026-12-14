@@ -1,7 +1,7 @@
 ---
-title: "路是怎么一节一节被堵上的"
+title: "中下层的出路在哪"
 subtitle: "四十岁去送外卖，十三天，两次事故"
-title_en: "How the Road Got Blocked, Section by Section"
+title_en: "How to Block a Poor Man's Road"
 subtitle_en: "Forty, laid off, thirteen days of delivery, two crashes"
 board: nonsense
 date: 2026-12-03

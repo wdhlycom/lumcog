@@ -1,5 +1,5 @@
 ---
-title: "光环都是时代借的"
+title: "光环是时代借的"
 subtitle: "隔着面纱，别急着崇拜或贬低"
 title_en: "All Glory Is Borrowed From the Times"
 subtitle_en: "Through the veil, don't rush to worship or condemn"
