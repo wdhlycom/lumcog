@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { BOARDS, getPosts, type Lang } from '@/lib/content'
+import { BOARDS, SITE_URL, boardHref, getPosts, postHref, type Lang } from '@/lib/content'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const langs: Lang[] = ['zh', 'en']
@@ -7,8 +7,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const lang of langs) {
     const base = lang === 'en' ? '/en' : ''
     pages.push(
-      ...['', ...BOARDS, 'about', 'archive'].map((path) => ({
-        url: `https://lumcog.com${base}/${path}`.replace(/\/$/, ''),
+      { url: `${SITE_URL}${base || '/'}`, lastModified: new Date() },
+      ...BOARDS.map((board) => ({
+        url: `${SITE_URL}${boardHref(board, lang)}`,
+        lastModified: new Date(),
+      })),
+      ...['about', 'archive'].map((path) => ({
+        url: `${SITE_URL}${base}/${path}`,
         lastModified: new Date(),
       })),
     )
@@ -16,10 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const posts: MetadataRoute.Sitemap = []
   for (const lang of langs) {
-    const base = lang === 'en' ? '/en' : ''
     posts.push(
       ...getPosts(undefined, lang).map((post) => ({
-        url: `https://lumcog.com${base}/post/${post.board}/${post.slug}`,
+        url: `${SITE_URL}${postHref(post)}`,
         lastModified: post.date ? new Date(post.date) : new Date(),
       })),
     )

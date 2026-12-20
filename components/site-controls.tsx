@@ -9,8 +9,14 @@ import { Moon, Sun } from 'lucide-react'
 export function LanguageToggle() {
   const pathname = usePathname()
   const router = useRouter()
-  const isEn = pathname.startsWith('/en')
-  const switchTo = isEn ? pathname.replace(/^\/en/, '') || '/' : `/en${pathname}`
+  // 扁平 URL：/<slug> ↔ /en/<slug>、/<board> ↔ /en/<board>、/ ↔ /en。
+  // 注意精确匹配 /en 前缀，避免 slug 以 en 开头时误判。
+  const isEn = pathname === '/en' || pathname.startsWith('/en/')
+  const switchTo = isEn
+    ? pathname.replace(/^\/en/, '') || '/'
+    : pathname === '/'
+      ? '/en'
+      : `/en${pathname}`
   const [available, setAvailable] = useState(isEn)
 
   useEffect(() => {

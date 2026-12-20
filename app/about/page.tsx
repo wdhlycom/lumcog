@@ -6,7 +6,7 @@ import { chambers, Footer, Header, WechatCard } from '@/components/site'
 export const metadata: Metadata = {
   title: '关于',
   description: '觉思集 — 多年想过的问题，慢慢集结在这里。公众号「觉思行者」发精要，这里放全文。',
-  alternates: { canonical: 'https://lumcog.com/about' },
+  alternates: { canonical: 'https://www.lumcog.com/about' },
 }
 
 export default function AboutPage() {

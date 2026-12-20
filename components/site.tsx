@@ -1,18 +1,7 @@
 import Link from 'next/link'
-import { ArrowUpRight, BookOpen, Feather, Gem, MessageCircle, Sparkles } from 'lucide-react'
+import { BookOpen, Feather, Gem, MessageCircle, Sparkles } from 'lucide-react'
 import { LanguageToggle, ThemeToggle } from './site-controls'
-import type { Board, Lang, Post } from '@/lib/content'
-
-const particles = [
-  { left: '8%', top: '32%', size: 5, color: '#FFD166', dur: '11s', delay: '0s' },
-  { left: '18%', top: '62%', size: 3, color: '#35E0FF', dur: '14s', delay: '2.2s' },
-  { left: '30%', top: '24%', size: 4, color: '#FF3D9A', dur: '13s', delay: '4s' },
-  { left: '44%', top: '70%', size: 3, color: '#FFD166', dur: '16s', delay: '1.1s' },
-  { left: '56%', top: '28%', size: 5, color: '#35E0FF', dur: '12s', delay: '3.3s' },
-  { left: '68%', top: '58%', size: 4, color: '#FF3D9A', dur: '15s', delay: '5s' },
-  { left: '80%', top: '34%', size: 3, color: '#FFD166', dur: '13s', delay: '2.6s' },
-  { left: '90%', top: '64%', size: 4, color: '#35E0FF', dur: '17s', delay: '1.6s' },
-]
+import { boardHref, postHref, type Board, type Lang, type Post } from '@/lib/content'
 
 // 界面文案：中文站用 zh，英文站用 en。正文内容由内容层按 lang 提供。
 // 铁律：zh 只写中文，en 只写英文，绝不中英并排。
@@ -47,6 +36,22 @@ export const UI = {
     footerMid: 'Light of Cognition · 心智启明',
     boardCount: (n: number) => `共 ${n} 篇`,
     postsLabel: '篇',
+    navEssays: '长文',
+    navSeeds: '随想',
+    navNotes: '读思',
+    navAll: '全部',
+    featuredLabel: '本期主打',
+    startHere: '第一次来，先读这三篇',
+    chambersCta: '六间思维室',
+    seriesTitle: '主题线',
+    starNote: '六间思维室，是六颗星。星的大小随篇数生长。',
+    latestLabel: '最新',
+    unlit: '尚未点亮 · 来提问',
+    startReading: '先读这几篇',
+    bySeries: '按主题读',
+    allInChamber: '全部文章',
+    otherChambers: '其他思维室',
+    keepReading: '接着读',
   },
   en: {
     aboutNav: 'About',
@@ -78,6 +83,22 @@ export const UI = {
     footerMid: 'Light of Cognition',
     boardCount: (n: number) => `${n} posts`,
     postsLabel: 'posts',
+    navEssays: 'Essays',
+    navSeeds: 'Seeds',
+    navNotes: 'Notes',
+    navAll: 'All',
+    featuredLabel: 'Featured',
+    startHere: 'New here? Start with these three',
+    chambersCta: 'Six chambers',
+    seriesTitle: 'Threads',
+    starNote: 'Six chambers, six stars. Each star grows with its posts.',
+    latestLabel: 'Latest',
+    unlit: 'Not lit yet — ask a question',
+    startReading: 'Start here',
+    bySeries: 'Read by thread',
+    allInChamber: 'All posts',
+    otherChambers: 'Other chambers',
+    keepReading: 'Keep reading',
   },
 } as const
 
@@ -127,7 +148,11 @@ export function Header({ lang = 'zh' }: { lang?: Lang }) {
           ) : null}
         </span>
       </Link>
-      <nav className="flex items-center gap-2" aria-label="Site controls">
+      <nav className="flex items-center gap-1 sm:gap-2" aria-label="Site">
+        <Link href={boardHref('essays', lang)} className="rounded-full px-2 py-2 text-sm text-muted-foreground hover:text-foreground sm:px-3">{ui.navEssays}</Link>
+        <Link href={boardHref('seeds', lang)} className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground md:block">{ui.navSeeds}</Link>
+        <Link href={boardHref('notes', lang)} className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground md:block">{ui.navNotes}</Link>
+        <Link href={`${base}/archive`} className="rounded-full px-2 py-2 text-sm text-muted-foreground hover:text-foreground sm:px-3">{ui.navAll}</Link>
         <Link href={`${base}/about`} className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground sm:block">{ui.aboutNav}</Link>
         <LanguageToggle />
         <ThemeToggle />
@@ -136,81 +161,8 @@ export function Header({ lang = 'zh' }: { lang?: Lang }) {
   )
 }
 
-export function Hero({ lang = 'zh' }: { lang?: Lang }) {
-  const ui = UI[lang]
-  return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-20 text-center sm:pb-28 sm:pt-28">
-      <div className="gold-halo pointer-events-none absolute left-1/2 top-1/2 size-[54rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60" />
-      <div className="nebula pointer-events-none absolute left-1/2 top-0 size-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,61,154,.34),rgba(53,224,255,.18)_38%,transparent_68%)] blur-2xl" />
-      <div className="starfield pointer-events-none absolute inset-0 opacity-80" />
-      <div className="particles" aria-hidden="true">
-        {particles.map((particle, index) => (
-          <span
-            key={index}
-            style={{
-              left: particle.left,
-              top: particle.top,
-              width: particle.size,
-              height: particle.size,
-              background: particle.color,
-              boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`,
-              animationDuration: particle.dur,
-              animationDelay: particle.delay,
-            }}
-          />
-        ))}
-      </div>
-      <div className="relative mx-auto max-w-3xl">
-        <p className="mb-7 font-display text-xs uppercase tracking-[.45em] text-primary">{ui.heroTag}</p>
-        <h1 className="text-glow font-cjk text-6xl font-semibold tracking-[.14em] text-balance sm:text-8xl">{ui.heroZh}</h1>
-        <p className="mt-5 font-display text-lg tracking-[.18em] text-primary sm:text-2xl">{ui.heroSub}</p>
-        <p className="mt-3 font-cjk text-sm tracking-[.28em] text-muted-foreground">{ui.heroLine}</p>
-        <div className="hairline mx-auto mt-9 w-40" />
-        <p className="mx-auto mt-9 max-w-md text-sm leading-7 text-muted-foreground">{ui.heroDesc}</p>
-      </div>
-    </section>
-  )
-}
-
-export function ChamberGrid({ counts, lang = 'zh' }: { counts: Partial<Record<Board, number>>; lang?: Lang }) {
-  const ui = UI[lang]
-  const base = lang === 'en' ? '/en' : ''
-  return (
-    <section className="mx-auto max-w-6xl px-6" aria-labelledby="chambers-title">
-      <div className="mb-7 flex items-end justify-between border-b border-border pb-4">
-        <div>
-          <p className="font-display text-xs uppercase tracking-[.3em] text-primary">The chambers</p>
-          <h2 id="chambers-title" className="mt-2 font-cjk text-2xl font-semibold">{ui.chambersTitle}</h2>
-        </div>
-        <span className="font-display text-xs text-muted-foreground">{ui.chambersRange}</span>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {chambers.map(({ key, href, zh, en, desc, descEn, icon: Icon, tone }) => {
-          const count = key ? counts[key] ?? 0 : 0
-          return (
-            <Link key={href} href={`${base}${href}`} className="glass-royal lift glow-hover group flex min-h-44 flex-col justify-between rounded-xl p-5">
-              <div className="flex items-start justify-between">
-                <span style={{ color: TONE_COLOR[tone] }}>
-                  <Icon aria-hidden="true" />
-                </span>
-                <span className="font-display text-[11px] tracking-widest text-muted-foreground">{key ? `${count} ${lang === 'en' ? 'posts' : '篇'}` : ''}</span>
-              </div>
-              <div>
-                <h3 className="font-cjk text-xl font-semibold">{lang === 'en' ? en : zh}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{lang === 'en' ? descEn : desc}</p>
-              </div>
-              <ArrowUpRight aria-hidden="true" className="absolute bottom-5 right-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </Link>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
-
 export function PostList({ posts, lang = 'zh' }: { posts: Post[]; lang?: Lang }) {
   const ui = UI[lang]
-  const base = lang === 'en' ? '/en' : ''
   if (posts.length === 0) {
     return <p className="border-b border-border/70 py-10 text-sm text-muted-foreground">{ui.empty}</p>
   }
@@ -219,7 +171,7 @@ export function PostList({ posts, lang = 'zh' }: { posts: Post[]; lang?: Lang })
       {posts.map((post) => (
         <Link
           key={`${post.board}/${post.slug}`}
-          href={`${base}/post/${post.board}/${post.slug}`}
+          href={postHref(post)}
           className="group grid gap-2 border-b border-border/70 py-5 sm:grid-cols-[9rem_7rem_1fr] sm:items-baseline"
         >
           <time className="font-display text-xs tracking-wider text-muted-foreground">{post.dateLabel}</time>
@@ -260,8 +212,20 @@ export function RecentUpdates({ posts, lang = 'zh' }: { posts: Post[]; lang?: La
 
 export function Footer({ lang = 'zh' }: { lang?: Lang }) {
   const ui = UI[lang]
+  const base = lang === 'en' ? '/en' : ''
   return (
     <footer className="border-t border-border/70 px-6 py-8">
+      <nav className="mx-auto mb-6 flex max-w-6xl flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground" aria-label="Chambers">
+        {chambers.map((chamber) =>
+          chamber.key ? (
+            <Link key={chamber.key} href={boardHref(chamber.key, lang)} className="hover:text-primary">
+              {lang === 'en' ? chamber.en : chamber.zh}
+            </Link>
+          ) : null,
+        )}
+        <Link href={`${base}/archive`} className="hover:text-primary">{ui.navAll}</Link>
+        <Link href={`${base}/about`} className="hover:text-primary">{ui.aboutNav}</Link>
+      </nav>
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
         <span className="font-display tracking-widest">{lang === 'en' ? 'LUMCOG' : '觉思集 LUMCOG'}</span>
         {lang === 'en' ? (

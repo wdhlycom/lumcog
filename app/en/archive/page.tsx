@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { BoardLabel, Footer, Header } from '@/components/site'
-import { BOARDS, getPosts, type Board } from '@/lib/content'
+import { BOARDS, SITE_URL, getPosts, postHref, type Board } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Archive',
   description: 'Lumcog — all posts.',
-  alternates: { canonical: 'https://lumcog.com/en/archive' },
+  alternates: { canonical: `${SITE_URL}/en/archive` },
 }
 
 export default function ArchivePageEn() {
@@ -43,7 +43,7 @@ export default function ArchivePageEn() {
                 {posts.map((post) => (
                   <Link
                     key={`${post.board}/${post.slug}`}
-                    href={`/en/post/${post.board}/${post.slug}`}
+                    href={postHref(post)}
                     className="group grid gap-2 border-b border-border/70 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline"
                   >
                     <time className="font-display text-xs tracking-wider text-muted-foreground">{post.dateLabel}</time>
