@@ -9,10 +9,10 @@ const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-display' })
 const notoSans = Noto_Sans_SC({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-cjk' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://lumcog.com'),
+  metadataBase: new URL('https://www.lumcog.com'),
   title: { default: '觉思集 Lumcog — Light of Cognition', template: '%s · 觉思集 Lumcog' },
   description: '心智启明，集录所思。A bilingual digital garden for ideas, books, essays, dialogues, and thoughtful curation.',
-  alternates: { canonical: 'https://lumcog.com' },
+  alternates: { canonical: 'https://www.lumcog.com' },
   openGraph: { type: 'website', siteName: '觉思集 Lumcog', title: '觉思集 Lumcog — Light of Cognition', description: '心智启明，集录所思。' },
   twitter: { card: 'summary_large_image', title: '觉思集 Lumcog — Light of Cognition', description: '心智启明，集录所思。' },
 }

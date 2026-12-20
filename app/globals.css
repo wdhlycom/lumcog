@@ -324,3 +324,29 @@ body {
   .lead { padding: 1.1rem 1.1rem 1rem; font-size: 1rem; }
   .lead-tag { left: 1rem; }
 }
+
+/* 思维星图：桌面端固定坐标星图；小屏降级为两列网格，避免星体重叠不可读 */
+.starmap { position: relative; height: 30rem; }
+.starmap-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.starmap-center {
+  position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 9.5rem; height: 9.5rem; border-radius: 9999px; justify-content: center;
+  border: 1px solid rgba(255, 209, 102, .45);
+  background: radial-gradient(circle, rgba(255, 209, 102, .18), rgba(255, 209, 102, .02) 68%);
+}
+.starnode {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 10.5rem; text-align: center;
+}
+.starnode-star {
+  display: flex; align-items: center; justify-content: center; margin: 0 auto;
+  border-radius: 9999px; border-width: 1px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.starnode:hover .starnode-star { transform: scale(1.07); box-shadow: 0 0 34px rgba(255, 209, 102, .35); }
+@media (max-width: 639px) {
+  .starmap { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; padding: 1.5rem 0 .5rem; }
+  .starmap-lines, .starmap-center { display: none; }
+  .starnode { position: static; transform: none; width: auto; }
+}

@@ -6,7 +6,7 @@ import { chambers, Footer, Header } from '@/components/site'
 export const metadata: Metadata = {
   title: 'About',
   description: 'Lumcog — one person’s coordinates, work, and origins. Light of Cognition.',
-  alternates: { canonical: 'https://lumcog.com/en/about' },
+  alternates: { canonical: 'https://www.lumcog.com/en/about' },
 }
 
 export default function AboutPageEn() {

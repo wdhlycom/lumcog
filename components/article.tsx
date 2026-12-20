@@ -1,21 +1,22 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CornerDownRight, MessageCircle } from 'lucide-react'
 import { BoardLabel, Footer, Header, UI } from '@/components/site'
 import { ShareButtons } from '@/components/share-buttons'
-import { getAdjacentPosts, getPost, getRelatedPosts } from '@/lib/content'
+import {
+  SITE_URL,
+  boardHref,
+  getAdjacentPosts,
+  getRelatedPosts,
+  postHref,
+  type Post,
+} from '@/lib/content'
 
-type Props = { params: Promise<{ board: string; slug: string }> }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { board, slug } = await params
-  const post = getPost(board, slug)
-  if (!post) return { title: '未找到' }
+export function postMetadata(post: Post): Metadata {
   return {
     title: post.title,
     description: post.summary,
-    alternates: { canonical: `https://lumcog.com/post/${board}/${slug}` },
+    alternates: { canonical: `${SITE_URL}${postHref(post)}` },
     openGraph: {
       type: 'article',
       title: post.title,
@@ -25,25 +26,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function PostPage({ params }: Props) {
-  const { board, slug } = await params
-  const post = getPost(board, slug)
-  if (!post) notFound()
-
+/** 文章页（中英共用，语言由 post.lang 决定）。 */
+export function ArticlePage({ post }: { post: Post }) {
+  const lang = post.lang
   const { prev, next } = getAdjacentPosts(post)
   const related = getRelatedPosts(post)
-  const ui = UI.zh
+  const ui = UI[lang]
 
   return (
     <>
-      <Header />
+      <Header lang={lang} />
       <main className="mx-auto max-w-3xl px-6 pb-24">
         <Link
-          href={`/${board}`}
+          href={boardHref(post.board, lang)}
           className="inline-flex items-center gap-2 py-6 text-sm text-muted-foreground hover:text-primary"
         >
           <ArrowLeft aria-hidden="true" />
-          <BoardLabel board={post.board} />
+          <BoardLabel board={post.board} lang={lang} />
         </Link>
 
         <article>
@@ -93,7 +92,7 @@ export default async function PostPage({ params }: Props) {
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {prev ? (
-                <Link href={`/post/${prev.board}/${prev.slug}`} className="post-nav-card">
+                <Link href={postHref(prev)} className="post-nav-card">
                   <span className="post-nav-label">
                     <ArrowLeft aria-hidden="true" className="size-3.5" />
                     {ui.prevLabel}
@@ -104,7 +103,7 @@ export default async function PostPage({ params }: Props) {
                 <span className="hidden sm:block" />
               )}
               {next ? (
-                <Link href={`/post/${next.board}/${next.slug}`} className="post-nav-card sm:text-right">
+                <Link href={postHref(next)} className="post-nav-card sm:text-right">
                   <span className="post-nav-label sm:justify-end">
                     {ui.nextLabel}
                     <ArrowRight aria-hidden="true" className="size-3.5" />
@@ -119,11 +118,11 @@ export default async function PostPage({ params }: Props) {
         <ShareButtons />
 
         {related.length > 0 ? (
-          <nav className="mt-14" aria-label="相关文章">
-            <p className="post-nav-title">接着读</p>
+          <nav className="mt-14" aria-label={ui.keepReading}>
+            <p className="post-nav-title">{ui.keepReading}</p>
             <div className="flex flex-col">
               {related.map((item) => (
-                <Link key={`${item.board}/${item.slug}`} href={`/post/${item.board}/${item.slug}`} className="group border-b border-border/70 py-4">
+                <Link key={item.slug} href={postHref(item)} className="group border-b border-border/70 py-4">
                   <span className="font-cjk text-lg leading-8 transition-colors group-hover:text-primary">{item.title}</span>
                   {item.summary ? <span className="mt-1 block text-sm leading-6 text-muted-foreground">{item.summary}</span> : null}
                 </Link>
@@ -140,7 +139,7 @@ export default async function PostPage({ params }: Props) {
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{ui.joinDesc}</p>
         </section>
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   )
 }
